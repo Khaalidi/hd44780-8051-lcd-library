@@ -1,0 +1,95 @@
+C51 COMPILER V9.60.7.0   LCD                                                               04/26/2026 17:41:23 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE LCD
+OBJECT MODULE PLACED IN .\Objects\lcd.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE lcd.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\lcd.l
+                    -st) TABS(2) OBJECT(.\Objects\lcd.obj)
+
+line level    source
+
+   1          #include "lcd.h"
+   2          
+   3          void LCD_command(unsigned char cmd) {
+   4   1        LCD_DATA_PORT = cmd;
+   5   1      
+   6   1        LCD_CTRL_PORT &= ~LCD_RS;   // RS = 0 (command)
+   7   1      
+   8   1        LCD_CTRL_PORT |= LCD_EN;    // EN = 1
+   9   1        delay(1);
+  10   1        LCD_CTRL_PORT &= ~LCD_EN;   // EN = 0
+  11   1      
+  12   1        delay(2);
+  13   1      }
+  14          
+  15          void LCD_write_char(unsigned char dat) {
+  16   1        LCD_DATA_PORT = dat;
+  17   1      
+  18   1        LCD_CTRL_PORT |= LCD_RS;    // RS = 1 (data)
+  19   1      
+  20   1        LCD_CTRL_PORT |= LCD_EN;
+  21   1        delay(1);
+  22   1        LCD_CTRL_PORT &= ~LCD_EN;
+  23   1      
+  24   1        delay(2);
+  25   1      }
+  26          
+  27          void LCD_write_string(char *str) {
+  28   1        while (*str) {
+  29   2          LCD_write_char(*str++);
+  30   2        }
+  31   1      }
+  32          
+  33          void LCD_set_cursor(unsigned char row, unsigned char col) {
+  34   1        unsigned char address;
+  35   1      
+  36   1        if (row == 0)
+  37   1          address = 0x80 + col;
+  38   1        else
+  39   1          address = 0xC0 + col;
+  40   1      
+  41   1        LCD_command(address);
+  42   1      }
+  43          
+  44          void LCD_clear() {
+  45   1        LCD_command(0x01);
+  46   1        delay(2);
+  47   1      }
+  48          
+  49          void LCD_init() {
+  50   1        delay(50);
+  51   1      
+  52   1        LCD_command(0x38);  // 8-bit mode
+  53   1        delay(10);
+  54   1      
+C51 COMPILER V9.60.7.0   LCD                                                               04/26/2026 17:41:23 PAGE 2   
+
+  55   1        LCD_command(0x0F);  // display ON
+  56   1        delay(10);
+  57   1      
+  58   1        LCD_command(0x06);  // entry mode
+  59   1        delay(10);
+  60   1      
+  61   1        LCD_command(0x01);  // clear
+  62   1        delay(20);
+  63   1      }
+  64          
+  65          void delay(unsigned int d) {
+  66   1        unsigned int i, j;
+  67   1        for (i = 0; i < d; i++)
+  68   1          for (j = 0; j < 230; j++);
+  69   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    198    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----       4
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

@@ -1,0 +1,204 @@
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                    04/26/2026  17:42:10  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22.4.0, INVOKED BY:
+C:\KEIL_V5\C51\BIN\BL51.EXE .\Objects\main.obj, .\Objects\lcd.obj TO .\Objects\lcd PRINT (.\Listings\lcd.m51)
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  .\Objects\main.obj (MAIN)
+  .\Objects\lcd.obj (LCD)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C_STARTUP)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C?CLDPTR)
+
+
+LINK MAP OF MODULE:  .\Objects\lcd (MAIN)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            DATA    0008H     0003H     UNIT         _DATA_GROUP_
+            IDATA   000BH     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+                    0003H     07FDH                  *** GAP ***
+            CODE    0800H     002BH     UNIT         ?PR?LCD_INIT?LCD
+            CODE    082BH     0025H     UNIT         ?PR?_LCD_WRITE_STRING?LCD
+            CODE    0850H     0024H     UNIT         ?PR?MAIN?MAIN
+            CODE    0874H     0024H     UNIT         ?PR?_DELAY?LCD
+            CODE    0898H     0019H     UNIT         ?PR?_LCD_COMMAND?LCD
+            CODE    08B1H     0019H     UNIT         ?PR?_LCD_WRITE_CHAR?LCD
+            CODE    08CAH     0019H     UNIT         ?C?LIB_CODE
+            CODE    08E3H     0016H     UNIT         ?CO?MAIN
+            CODE    08F9H     0014H     UNIT         ?PR?_LCD_SET_CURSOR?LCD
+            CODE    090DH     000CH     UNIT         ?PR?LCD_CLEAR?LCD
+            CODE    0919H     000CH     UNIT         ?C_C51STARTUP
+
+
+
+OVERLAY MAP OF MODULE:   .\Objects\lcd (MAIN)
+
+
+SEGMENT                             DATA_GROUP 
+  +--> CALLED SEGMENT             START    LENGTH
+-------------------------------------------------
+?C_C51STARTUP                     -----    -----
+  +--> ?PR?MAIN?MAIN
+
+?PR?MAIN?MAIN                     -----    -----
+  +--> ?PR?LCD_INIT?LCD
+  +--> ?PR?_LCD_SET_CURSOR?LCD
+  +--> ?CO?MAIN
+  +--> ?PR?_LCD_WRITE_STRING?LCD
+
+?PR?LCD_INIT?LCD                  -----    -----
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  04/26/2026  17:42:10  PAGE 2
+
+
+  +--> ?PR?_DELAY?LCD
+  +--> ?PR?_LCD_COMMAND?LCD
+
+?PR?_LCD_COMMAND?LCD              -----    -----
+  +--> ?PR?_DELAY?LCD
+
+?PR?_LCD_SET_CURSOR?LCD           0008H    0001H
+  +--> ?PR?_LCD_COMMAND?LCD
+
+?PR?_LCD_WRITE_STRING?LCD         0008H    0003H
+  +--> ?PR?_LCD_WRITE_CHAR?LCD
+
+?PR?_LCD_WRITE_CHAR?LCD           -----    -----
+  +--> ?PR?_DELAY?LCD
+
+
+
+SYMBOL TABLE OF MODULE:  .\Objects\lcd (MAIN)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        MAIN
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  C:0850H         PUBLIC        main
+  -------         PROC          MAIN
+  C:0850H         LINE#         9
+  C:0850H         LINE#         11
+  C:0853H         LINE#         13
+  C:0859H         LINE#         14
+  C:0862H         LINE#         16
+  C:0869H         LINE#         17
+  C:0872H         LINE#         19
+  -------         ENDPROC       MAIN
+  -------         ENDMOD        MAIN
+
+  -------         MODULE        LCD
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0090H         PUBLIC        P1
+  D:00B0H         PUBLIC        P3
+  C:08F9H         PUBLIC        _LCD_set_cursor
+  C:0878H         PUBLIC        _delay
+  C:0898H         PUBLIC        _LCD_command
+  C:090DH         PUBLIC        LCD_clear
+  C:082BH         PUBLIC        _LCD_write_string
+  C:08B1H         PUBLIC        _LCD_write_char
+  C:0800H         PUBLIC        LCD_init
+  -------         PROC          _LCD_COMMAND
+  D:0007H         SYMBOL        cmd
+  C:0898H         LINE#         3
+  C:0898H         LINE#         4
+  C:089AH         LINE#         6
+  C:089DH         LINE#         8
+  C:08A0H         LINE#         9
+  C:08A7H         LINE#         10
+  C:08AAH         LINE#         12
+  -------         ENDPROC       _LCD_COMMAND
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  04/26/2026  17:42:10  PAGE 3
+
+
+  -------         PROC          _LCD_WRITE_CHAR
+  D:0007H         SYMBOL        dat
+  C:08B1H         LINE#         15
+  C:08B1H         LINE#         16
+  C:08B3H         LINE#         18
+  C:08B6H         LINE#         20
+  C:08B9H         LINE#         21
+  C:08C0H         LINE#         22
+  C:08C3H         LINE#         24
+  -------         ENDPROC       _LCD_WRITE_CHAR
+  -------         PROC          _LCD_WRITE_STRING
+  D:0008H         SYMBOL        str
+  C:082BH         LINE#         27
+  C:0831H         LINE#         28
+  C:083CH         LINE#         29
+  C:084DH         LINE#         30
+  C:084FH         LINE#         31
+  -------         ENDPROC       _LCD_WRITE_STRING
+  -------         PROC          _LCD_SET_CURSOR
+  D:0007H         SYMBOL        row
+  D:0005H         SYMBOL        col
+  -------         DO            
+  D:0008H         SYMBOL        address
+  -------         ENDDO         
+  C:08F9H         LINE#         33
+  C:08F9H         LINE#         36
+  C:08FCH         LINE#         37
+  C:0903H         LINE#         39
+  C:0908H         LINE#         41
+  -------         ENDPROC       _LCD_SET_CURSOR
+  -------         PROC          LCD_CLEAR
+  C:090DH         LINE#         44
+  C:090DH         LINE#         45
+  C:0912H         LINE#         46
+  -------         ENDPROC       LCD_CLEAR
+  -------         PROC          LCD_INIT
+  C:0800H         LINE#         49
+  C:0800H         LINE#         50
+  C:0807H         LINE#         52
+  C:080CH         LINE#         53
+  C:080FH         LINE#         55
+  C:0814H         LINE#         56
+  C:0817H         LINE#         58
+  C:081CH         LINE#         59
+  C:081FH         LINE#         61
+  C:0824H         LINE#         62
+  -------         ENDPROC       LCD_INIT
+  C:0874H         SYMBOL        L?0022
+  -------         PROC          L?0021
+  -------         ENDPROC       L?0021
+  C:0874H         SYMBOL        L?0022
+  -------         PROC          _DELAY
+  D:0006H         SYMBOL        d
+  -------         DO            
+  D:0004H         SYMBOL        i
+  D:0002H         SYMBOL        j
+  -------         ENDDO         
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  04/26/2026  17:42:10  PAGE 4
+
+
+  C:0878H         LINE#         65
+  C:0878H         LINE#         67
+  C:0882H         LINE#         68
+  C:0897H         LINE#         69
+  -------         ENDPROC       _DELAY
+  -------         ENDMOD        LCD
+
+  -------         MODULE        ?C?CLDPTR
+  C:08CAH         PUBLIC        ?C?CLDPTR
+  -------         ENDMOD        ?C?CLDPTR
+
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?LCD_CLEAR?LCD
+
+******************************************************************************
+* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 0100H BYTE (12%) *
+******************************************************************************
+
+Program Size: data=12.0 xdata=0 code=296
+LINK/LOCATE RUN COMPLETE.  1 WARNING(S),  0 ERROR(S)
