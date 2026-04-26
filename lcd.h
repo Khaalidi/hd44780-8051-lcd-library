@@ -3,7 +3,6 @@
 
 #include <reg51.h>
 
-/* ---------------- USER CONFIG (in main.c) ---------------- */
 #ifndef LCD_DATA_PORT
 #define LCD_DATA_PORT P3
 #endif
@@ -19,7 +18,6 @@
 #ifndef LCD_EN
 #define LCD_EN 0x02
 #endif
-/* ---------------------------------------------------------- */
 
 void LCD_init();
 void LCD_command(unsigned char cmd);
