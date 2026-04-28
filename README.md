@@ -2,4 +2,4 @@
 
 ## Schematic
 
-![Schematic](images/schematic.png)
+![Schematic](schematic.png)
